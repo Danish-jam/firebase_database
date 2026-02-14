@@ -1,0 +1,92 @@
+
+<div class="container-fluid py-5">
+  <div class="row g-4">
+
+    <!-- LEFT SIDE - ADD USER FORM -->
+    <div class="col-lg-4 col-sm-12">
+      <div class="card h-100 shadow-lg rounded-4 custom-card">
+        <div class="card-body d-flex flex-column p-4">
+
+          <h4 class="text-center fw-bold mb-4 rounded py-2 text-white header-gradient">
+            <i class="bi bi-person-plus me-2"></i> Add User
+          </h4>
+
+          <form [formGroup]="userForm" (ngSubmit)="addUser()" class="flex-grow-1 d-flex flex-column">
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Name</label>
+              <input type="text" class="form-control rounded-pill custom-input" formControlName="name" placeholder="Enter name">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Email</label>
+              <input type="email" class="form-control rounded-pill custom-input" formControlName="email" placeholder="Enter email">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Phone</label>
+              <input type="text" class="form-control rounded-pill custom-input" formControlName="phone" placeholder="Enter phone">
+            </div>
+
+            <div class="d-grid mt-auto">
+              <button type="submit" class="btn btn-gradient-primary rounded-pill py-2" [disabled]="userForm.invalid">
+                {{btnText}}
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE - USER LIST TABLE -->
+    <div class="col-lg-8 col-sm-12">
+      <div class="card h-100 shadow-lg rounded-4 custom-card">
+        <div class="card-body p-4">
+
+          <h4 class="text-center fw-bold mb-4 rounded py-2 text-white header-gradient-success">
+            <i class="bi bi-people-fill me-2"></i> User List
+          </h4>
+
+          <div class="table-responsive custom-table-responsive">
+            <table class="table align-middle mb-0 text-center custom-table">
+              <thead class="text-white table-gradient">
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of users; let i = index" class="table-row-hover">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ user.name }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>{{ user.phone }}</td>
+                  <td>
+                    <button class="btn btn-sm btn-warning me-2" (click)="editUser(user)">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" (click)="deleteUser(user)">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr *ngIf="users.length === 0">
+                  <td colspan="6" class="text-muted py-3">
+                    No users added yet
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,85 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-body">
+          <h4 class="mb-4 text-center">Contact Form</h4>
+
+          <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+            <!-- Name -->
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" placeholder="Enter name" formControlName="name">
+              <div *ngIf="name?.touched && name?.invalid && name?.dirty" class="text-danger mt-2">
+                <div *ngIf="name?.errors?.['required']">Name is required</div>
+                <div *ngIf="name?.errors?.['minlength']">Name must be at least 3 characters</div>
+                <div *ngIf="name?.errors?.['maxlength']">Name cannot exceed 20 characters</div>
+                <div *ngIf="name?.errors?.['pattern']">Name can only contain letters and spaces</div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="Enter email" formControlName="email">
+              <div *ngIf="email?.touched && email?.invalid" class="text-danger mt-2">
+                <div *ngIf="email?.errors?.['required']">Email is required</div>
+                <div *ngIf="email?.errors?.['email']">Enter a valid email</div>
+                <div *ngIf="email?.errors?.['onlySpaces']">Enter a valid email</div>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" placeholder="Enter password" formControlName="password">
+              <div *ngIf="password?.touched && password?.invalid" class="text-danger mt-2">
+                <div *ngIf="password?.errors?.['required']">password is required</div>
+                <div *ngIf="password?.errors?.['minLength']">Enter a valid Password</div>
+                <div *ngIf="password?.errors?.['onlySpaces']">No Use Space in Password</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" placeholder="Confirm Password"
+                formControlName="confirmPassword">
+              <div *ngIf="confirmPassword?.touched && confirmPassword?.invalid" class="text-danger mt-2">
+                <div *ngIf="confirmPassword?.errors?.['required']">confirmPassword is required</div>
+                <div *ngIf="confirmPassword?.errors?.['minLength']">Enter a valid confirmPassword</div>
+                <div *ngIf="confirmPassword?.errors?.['onlySpaces']">No Use Space in confirmPassword</div>
+                <div *ngIf="userForm.errors?.['passwordsMismatch']">Passwords do not match</div>
+              </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+              <label class="form-label">Gender</label>
+              <select class="form-select" formControlName="gender">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>`-
+                <option value="Female">Female</option>
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="3" placeholder="Type message" formControlName="message"></textarea>
+            </div>
+
+            <!-- Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">
+                Submit
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

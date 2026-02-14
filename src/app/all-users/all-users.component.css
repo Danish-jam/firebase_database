@@ -1,0 +1,69 @@
+/* Card gradient and hover */
+.custom-card {
+  background: #f7f9fc;
+  transition: all 0.3s ease;
+}
+
+/* Header gradients */
+.header-gradient {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+.header-gradient-success {
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+}
+
+/* Buttons gradient */
+.btn-gradient-primary {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  font-weight: 600;
+  border: none;
+  transition: 0.3s;
+}
+.btn-gradient-primary:hover {
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  transform: translateY(-2px);
+}
+
+/* Input fields */
+.custom-input {
+  border: 2px solid #e0e0e0;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+.custom-input:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 5px rgba(37,117,252,0.4);
+  outline: none;
+}
+
+/* Table gradient header */
+.table-gradient {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+
+/* Table row hover */
+.table-row-hover:hover {
+  background: rgba(0, 198, 255, 0.1);
+  transition: background 0.3s;
+}
+
+/* Profile images */
+.profile-pic {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 0 5px rgba(0,0,0,0.15);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .custom-table-responsive {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 576px) {
+  .custom-card {
+    margin-bottom: 1rem;
+  }
+}

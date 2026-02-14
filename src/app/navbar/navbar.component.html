@@ -1,0 +1,14 @@
+<nav class="soft-navbar">
+  <div class="brand">MyApp</div>
+
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a routerLink="/allProducts">All Products</a></li>
+    <li><a routerLink="/allUsers">All Users</a></li>
+  </ul>
+
+  <div class="right-buttons">
+    <a href="#" class="cart"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+    <a href="#" class="logout" *ngIf="activeUser">Logout</a>
+  </div>
+</nav>

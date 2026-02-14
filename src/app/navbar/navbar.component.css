@@ -1,0 +1,99 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Soft navbar container */
+.soft-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 30px;
+  background: #ffb6c1; /* Soft pink */
+  box-shadow: 8px 8px 15px rgba(0,0,0,0.1),
+              -8px -8px 15px rgba(255,255,255,0.7);
+}
+
+/* Brand */
+.soft-navbar .brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+/* Center links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: 25px;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+/* Right buttons */
+.right-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.right-buttons a {
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  color: #fff;
+  transition: all 0.3s;
+}
+
+/* Cart button */
+.right-buttons .cart {
+  background: rgba(255,255,255,0.3);
+}
+
+.right-buttons .cart:hover {
+  background: rgba(255,255,255,0.5);
+}
+
+/* Logout button */
+.right-buttons .logout {
+  background: #dc3545;
+}
+
+.right-buttons .logout:hover {
+  background: #b52a3c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .soft-navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .nav-links, .right-buttons {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+
+  .nav-links a, .right-buttons a {
+    width: 90%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,20 @@
+<div class="container py-5">
+    <div class="row g-4 justify-content-center">
+
+        <!-- Product Cards -->
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12" *ngFor="let pro of products">
+            <div class="product-card h-100">
+                <div class="product-image">
+                    <img [src]="pro.image" [alt]="pro.name" />
+                </div>
+                <h5 class="product-title">{{ pro.name }}</h5>
+                <p class="product-desc">{{ pro.description }}</p>
+                <div class="product-bottom">
+                    <span class="product-price">${{ pro.price }}</span>
+                    <button class="btn btn-add">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
